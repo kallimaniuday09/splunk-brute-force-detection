@@ -1,0 +1,14 @@
+1. All events:
+source="logins.csv"
+
+2. Failed logins only:
+source="logins.csv" status=failed
+
+3. Count failed logins by IP:
+source="logins.csv" status=failed | stats count by ip
+
+4. Detection rule (more than 3 failures):
+source="logins.csv" status=failed | stats count by ip | where count > 3
+
+5. Timeline of suspicious IP:
+source="logins.csv" ip="10.0.0.5" | sort _time | table _time user ip status
